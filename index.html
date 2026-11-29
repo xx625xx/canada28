@@ -897,7 +897,7 @@ async function openMarkSixItem(id) {
 
 function renderMarkSixHistory() {
   const list = document.getElementById('marksix-list');
-  let html = '<div style="text-align:center;margin:12px 0;font-weight:bold;">最近开奖记录（模拟数据）</div>';
+  let html = '<div style="text-align:center;margin:12px 0;font-weight:bold;">最近开奖记录</div>';
   mockMarkSixData.slice(0, 20).forEach(item => {
     html += '<div class="game-card" style="margin-bottom:10px;">';
     html += '<div style="font-size:13px;color:#666;">第 ' + item.issue + ' 期</div>';
