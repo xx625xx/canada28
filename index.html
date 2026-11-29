@@ -998,9 +998,9 @@ function renderGridByType(data, type) {
       text = special % 10;
       color = '#43a047';
     } else if (type === 'sumodd') {
-      const sum = item.nums.reduce((a, b) => a + b, 0);
-      text = sum % 2 === 1 ? '单' : '双';
-      color = sum % 2 === 1 ? '#e53935' : '#1e88e5';
+      const sum = String(special).split('').reduce((a, b) => a + parseInt(b), 0);
+  text = sum % 2 === 1 ? '单' : '双';
+  color = sum % 2 === 1 ? '#e53935' : '#1e88e5';
     } else if (type === 'color') {
       const colors = { red: '#e53935', blue: '#1e88e5', green: '#43a047' };
       const c = special % 3 === 0 ? 'green' : special % 3 === 1 ? 'red' : 'blue';
