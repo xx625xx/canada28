@@ -831,7 +831,7 @@ async function loadMarkSixData() {
     const json = await res.json();
     console.log('解析成功', json);
 
-    mockMarkSixData = (json.data || []).map(item => {
+    mockMarkSixData = (json.data || []).reverse().map(item => {
       const nums = (item.opencode || '').split(',').map(n => parseInt(n, 10));
       return {
         issue: item.expect || item.drawIssue || '',
