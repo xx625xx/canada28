@@ -897,16 +897,73 @@ async function openMarkSixItem(id) {
 
 function renderMarkSixHistory() {
   const list = document.getElementById('marksix-list');
-  let html = '<div style="text-align:center;margin:12px 0;font-weight:bold;">最近开奖记录</div>';
-  mockMarkSixData.slice(0, 20).forEach(item => {
-    html += '<div class="game-card" style="margin-bottom:10px;">';
-    html += '<div style="font-size:13px;color:#666;">第 ' + item.issue + ' 期</div>';
-    html += '<div style="margin-top:6px;font-size:16px;font-weight:bold;">';
-    html += item.nums.slice(0,6).join(' ') + ' <span style="color:#e53935;">+ ' + item.nums[6] + '</span>';
-    html += '</div></div>';
+  if (!mockMarkSixData.length) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:#999;">暂无数据</div>';
+    return;
+  }
+
+  let html = `
+    <div style="overflow-x:auto;margin:16px 0;">
+      <table style="width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+        <thead>
+          <tr style="background:#f8f9fa;color:#666;">
+            <th style="padding:12px 8px;text-align:left;">期号</th>
+            <th style="padding:12px 8px;">正码</th>
+            <th style="padding:12px 8px;">特码</th>
+            <th style="padding:12px 8px;text-align:left;">特码属性</th>
+          </tr>
+        </thead>
+        <tbody>
+  `;
+
+  mockMarkSixData.slice(0, 50).forEach(item => {
+    const nums = item.nums || [];
+    const special = nums[6];
+    const normal = nums.slice(0, 6);
+
+    const ball = (n) => {
+      if (!n) return '';
+      const color = getBallColor(n);
+      const bg = color === 'red' ? '#e53935' : color === 'blue' ? '#1e88e5' : '#43a047';
+      return `<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:${bg};color:#fff;font-size:12px;font-weight:bold;margin:1px;">${n}</span>`;
+    };
+
+    html += `
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:10px 8px;font-weight:bold;">${item.issue}</td>
+        <td style="padding:10px 8px;text-align:center;">${normal.map(n => ball(n)).join('')}</td>
+        <td style="padding:10px 8px;text-align:center;">${ball(special)}</td>
+        <td style="padding:10px 8px;">${getSpecialAttr(special)}</td>
+      </tr>
+    `;
   });
-  html += '<div class="pattern-item" onclick="renderMarkSixList()" style="background:#eee;margin-top:16px;">← 返回上一级</div>';
+
+  html += `
+        </tbody>
+      </table>
+    </div>
+    <div class="pattern-item" onclick="renderMarkSixList()" style="background:#eee;margin-top:16px;">← 返回上一级</div>
+  `;
+
   list.innerHTML = html;
+}
+
+function getBallColor(n) {
+  const red = [1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];
+  const blue = [3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
+  const green = [5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49];
+  if (red.includes(n)) return 'red';
+  if (blue.includes(n)) return 'blue';
+  return 'green';
+}
+
+function getSpecialAttr(n) {
+  if (!n) return '';
+  const size = n >= 25 ? '大' : '小';
+  const odd = n % 2 ? '单' : '双';
+  const color = getBallColor(n);
+  const colorText = color === 'red' ? '红' : color === 'blue' ? '蓝' : '绿';
+  return `${colorText} ${size} ${odd}`;
 }
 
 function renderMarkSixGrid(type) {
