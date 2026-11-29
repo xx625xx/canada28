@@ -984,7 +984,7 @@ function renderMarkSixGrid(type) {
 }
 
 function renderGridByType(data, type) {
-  let html = '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:420px;margin:0 auto;">';
+  let html = '<div style="display:grid;grid-template-columns:repeat(10,36px);gap:6px;justify-content:center;margin:16px auto;">';
   data.forEach(item => {
     const special = item.nums[6];
     let text = '', color = '#888';
