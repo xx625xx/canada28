@@ -1002,10 +1002,14 @@ function renderGridByType(data, type) {
   text = sum % 2 === 1 ? '单' : '双';
   color = sum % 2 === 1 ? '#e53935' : '#1e88e5';
     } else if (type === 'color') {
-      const colors = { red: '#e53935', blue: '#1e88e5', green: '#43a047' };
-      const c = special % 3 === 0 ? 'green' : special % 3 === 1 ? 'red' : 'blue';
-      text = c === 'red' ? '红' : c === 'blue' ? '蓝' : '绿';
-      color = colors[c];
+      const red = [1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];
+  const blue = [3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
+  const green = [5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49];
+  let c = 'green';
+  if (red.includes(special)) c = 'red';
+  else if (blue.includes(special)) c = 'blue';
+  text = c === 'red' ? '红' : c === 'blue' ? '蓝' : '绿';
+  color = c === 'red' ? '#e53935' : c === 'blue' ? '#1e88e5' : '#43a047';
     } else if (type === 'zodiac') {
       const zodiacs = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
       text = zodiacs[special % 12];
