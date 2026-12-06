@@ -430,7 +430,7 @@
 
     async function loadData(renderBeginner = false) {
       try {
-        const res = await fetch('https://pc28.world/api/v1/draws?limit=100&_=' + Date.now());
+       const res = await fetch('https://pc28.world/api/v1/draws?limit=100&key=pc28_test_Xt4igP5r_8LYneLBaRfMwTF3U8HjEY3zcBUbHB2OO&_=' + Date.now());
         const json = await res.json();
         if (json.ok) {
           draws = json.data.items.slice().reverse();
