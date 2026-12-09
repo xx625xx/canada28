@@ -428,20 +428,22 @@
       document.querySelectorAll('.inline-result').forEach(el => el.remove());
     }
 
-  async function loadData(renderBeginner = false) {
+ async function loadData(renderBeginner = false) {
   try {
-    const res = await fetch('https://pc28.help/kj.json?limit=100&_=' + Date.now());
+    const res = await fetch('https://pc28.help/api/kj.json?nbr=100&_=' + Date.now());
     const json = await res.json();
-    if (json && json.data) {
+    if (json && json.data && json.data.length) {
       draws = json.data.map(item => ({
-        nbr: item.expect || item.nbr,
-        number: item.opencode || item.number,
-        time: item.opentime || item.time
+        nbr: item.nbr,
+        number: item.number,      // 格式是 "0+6+3"
+        time: item.date + ' ' + item.time,
+        sum: item.num,
+        combination: item.combination
       })).reverse();
       if (renderBeginner) renderPatternList();
     }
   } catch (e) {
-    console.error(e);
+    console.error('加载数据失败', e);
   }
 }
     
