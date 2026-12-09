@@ -428,20 +428,30 @@
       document.querySelectorAll('.inline-result').forEach(el => el.remove());
     }
 
-    async function loadData(renderBeginner = false) {
-      try {
-       const res = await fetch('https://api.boyi-api.com/api?p=json&t=130&limit=100&token=016466124FAF42A5&nexttime=1&_=' + Date.now());
-const json = await res.json();
-if (json.t && json.data && json.data.length) {
-  draws = json.data.map(item => ({
-    nbr: item.expect,
-    number: item.opencode,
-    time: item.opentime
-  })).reverse();
-  if (renderBeginner) renderPatternList();
+   async function loadData(renderBeginner = false) {
+  return new Promise((resolve) => {
+    const script = document.createElement('script');
+    const callbackName = 'boyiCallback_' + Date.now();
+    
+    window[callbackName] = function(json) {
+      delete window[callbackName];
+      document.body.removeChild(script);
+      
+      if (json.t && json.data && json.data.length) {
+        draws = json.data.map(item => ({
+          nbr: item.expect,
+          number: item.opencode,
+          time: item.opentime
+        })).reverse();
+        if (renderBeginner) renderPatternList();
+      }
+      resolve();
+    };
+    
+    script.src = `https://api.boyi-api.com/api?p=jsonp&t=130&limit=100&token=016466124FAF42A5&nexttime=1&callback=${callbackName}&_=${Date.now()}`;
+    document.body.appendChild(script);
+  });
 }
-      } catch (e) {}
-    }
 
     function getRecent(n = 30) { return draws.slice(-n); }
 
