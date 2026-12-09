@@ -430,12 +430,16 @@
 
     async function loadData(renderBeginner = false) {
       try {
-       const res = await fetch('https://pc28.world/api/v1/draws?limit=100&key=pc28_test_Xt4igP5r_8LYneLBaRfMwTF3U8HjEY3zcBUbHB2OO&_=' + Date.now());
-        const json = await res.json();
-        if (json.ok) {
-          draws = json.data.items.slice().reverse();
-          if (renderBeginner) renderPatternList();
-        }
+       const res = await fetch('https://api.boyi-api.com/api?p=json&t=130&limit=100&token=016466124FAF42A5&nexttime=1&_=' + Date.now());
+const json = await res.json();
+if (json.t && json.data && json.data.length) {
+  draws = json.data.map(item => ({
+    nbr: item.expect,
+    number: item.opencode,
+    time: item.opentime
+  })).reverse();
+  if (renderBeginner) renderPatternList();
+}
       } catch (e) {}
     }
 
