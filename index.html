@@ -430,7 +430,7 @@
 
 async function loadData(renderBeginner = false) {
   try {
-    const res = await fetch('http://45.12.20.17:3000/api/canada28?_=' + Date.now());
+    const res = await fetch('https://varies-event-estimate-springs.trycloudflare.com/api/canada28?_=' + Date.now());
     const json = await res.json();
     if (json && json.data && json.data.length) {
       draws = json.data.map(item => {
