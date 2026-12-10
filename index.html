@@ -456,10 +456,7 @@ async function loadData(renderBeginner = false) {
   }
 }
     
-    script.src = `https://api.boyi-api.com/api?p=jsonp&t=130&limit=100&token=016466124FAF42A5&nexttime=1&callback=${callbackName}&_=${Date.now()}`;
-    document.body.appendChild(script);
-  });
-}
+   
 
     function getRecent(n = 30) { return draws.slice(-n); }
 
