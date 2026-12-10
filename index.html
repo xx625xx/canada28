@@ -440,13 +440,15 @@ async function loadData(renderBeginner = false) {
         const nums = item.opencode ? item.opencode.split(',').map(Number) : [];
         const sum = nums.reduce((a, b) => a + b, 0);
 
-        return {
-          nbr: item.expect,
-          number: numberStr,
-          time: item.opentime || '',
-          sum: sum,
-          combination: item.opencode || ''
-        };
+     return {
+  nbr: item.expect,
+  number: numberStr,
+  time: item.opentime || '',
+  sum: sum,
+  combination: item.opencode || '',
+  big: sum >= 14,
+  odd: sum % 2 === 1
+};   
       }).reverse();
 
       if (renderBeginner) renderPatternList();
