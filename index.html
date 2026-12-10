@@ -428,18 +428,27 @@
       document.querySelectorAll('.inline-result').forEach(el => el.remove());
     }
 
- async function loadData(renderBeginner = false) {
+async function loadData(renderBeginner = false) {
   try {
-    const res = await fetch('https://pc28.help/api/kj.json?nbr=100&_=' + Date.now());
+    const res = await fetch('http://45.12.20.17:3000/api/canada28?_=' + Date.now());
     const json = await res.json();
     if (json && json.data && json.data.length) {
-      draws = json.data.map(item => ({
-        nbr: item.nbr,
-        number: item.number,      // 格式是 "0+6+3"
-        time: item.date + ' ' + item.time,
-        sum: item.num,
-        combination: item.combination
-      })).reverse();
+      draws = json.data.map(item => {
+        // opencode 是 "4,2,5"，转成原来用的 "4+2+5" 格式
+        const numberStr = item.opencode ? item.opencode.split(',').join('+') : '';
+        // 计算和值（如果后面用到 sum）
+        const nums = item.opencode ? item.opencode.split(',').map(Number) : [];
+        const sum = nums.reduce((a, b) => a + b, 0);
+
+        return {
+          nbr: item.expect,
+          number: numberStr,
+          time: item.opentime || '',
+          sum: sum,
+          combination: item.opencode || ''
+        };
+      }).reverse();
+
       if (renderBeginner) renderPatternList();
     }
   } catch (e) {
