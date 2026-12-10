@@ -444,15 +444,18 @@ const res = await fetch('https://width-waffle-enclosure.ngrok-free.dev/api/canad
         const nums = item.opencode ? item.opencode.split(',').map(Number) : [];
         const sum = nums.reduce((a, b) => a + b, 0);
 
-     return {
+    return {
   nbr: item.expect,
   number: numberStr,
   time: item.opentime || '',
   sum: sum,
   combination: item.opencode || '',
   big: sum >= 14,
-  odd: sum % 2 === 1
-};   
+  odd: sum % 2 === 1,
+  n1: nums[0] || 0,
+  n2: nums[1] || 0,
+  n3: nums[2] || 0
+};
       }).reverse();
 
       if (renderBeginner) renderPatternList();
