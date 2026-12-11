@@ -798,18 +798,18 @@ const res = await fetch('https://canada28-proxy-public.onrender.com/api/canada28
 }
   function renderDigitSizeGrid(arr, pos) {
   if (!arr.length) return '';
-  let html = '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:400px;margin:0 auto;">';
+  let html = '<div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;justify-items:center;max-width:400px;margin:0 auto;padding:0 8px;box-sizing:border-box;">';
   arr.forEach(d => {
     const num = d[pos] || 0;
     const isBig = num >= 5;
     const color = isBig ? '#e53935' : '#1e88e5';
     const text = isBig ? '大' : '小';
-    html += `<div style="width:36px;height:36px;border-radius:50%;background:${color};color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;">${text}</div>`;
+    html += `<div style="width:32px;height:32px;border-radius:50%;background:${color};color:white;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;">${text}</div>`;
   });
-  // 补空白到10的倍数，模拟百宫格
+  // 补空白到10的倍数
   const remain = (10 - (arr.length % 10)) % 10;
   for (let i = 0; i < remain; i++) {
-    html += `<div style="width:36px;height:36px;border-radius:50%;background:#eee;"></div>`;
+    html += '<div style="width:32px;height:32px;"></div>';
   }
   html += '</div>';
   return html;
