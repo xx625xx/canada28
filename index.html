@@ -443,8 +443,45 @@ const res = await fetch('https://canada28-proxy-public.onrender.com/api/canada28
         // 计算和值（如果后面用到 sum）
         const nums = item.opencode ? item.opencode.split(',').map(Number) : [];
         const sum = nums.reduce((a, b) => a + b, 0);
+// 计算形态：豹子、对子、顺子、杂六
+const a = nums[0] || 0;
+const b = nums[1] || 0;
+const c = nums[2] || 0;
+const sorted = [a, b, c].sort((x, y) => x - y);
 
-    return {
+let shape = '杂六';
+if (a === b && b === c) {
+  shape = '豹子';
+} else if (a === b || b === c || a === c) {
+  shape = '对子';
+} else if (
+  (sorted[2] - sorted[1] === 1 && sorted[1] - sorted[0] === 1) ||
+  (sorted[0] === 0 && sorted[1] === 1 && sorted[2] === 9) ||
+  (sorted[0] === 0 && sorted[1] === 8 && sorted[2] === 9)
+) {
+  shape = '顺子';
+}
+        
+   // 计算形态
+const a = nums[0] || 0;
+const b = nums[1] || 0;
+const c = nums[2] || 0;
+const sorted = [a, b, c].sort((x, y) => x - y);
+
+let shape = '杂六';
+if (a === b && b === c) {
+  shape = '豹子';
+} else if (a === b || b === c || a === c) {
+  shape = '对子';
+} else if (
+  (sorted[2] - sorted[1] === 1 && sorted[1] - sorted[0] === 1) ||
+  (sorted[0] === 0 && sorted[1] === 1 && sorted[2] === 9) ||
+  (sorted[0] === 0 && sorted[1] === 8 && sorted[2] === 9)
+) {
+  shape = '顺子';
+}
+
+return {
   nbr: item.expect,
   number: numberStr,
   time: item.opentime || '',
@@ -452,9 +489,10 @@ const res = await fetch('https://canada28-proxy-public.onrender.com/api/canada28
   combination: item.opencode || '',
   big: sum >= 14,
   odd: sum % 2 === 1,
-  n1: nums[0] || 0,
-  n2: nums[1] || 0,
-  n3: nums[2] || 0
+  n1: a,
+  n2: b,
+  n3: c,
+  shape: shape
 };
       }).reverse();
 
