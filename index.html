@@ -295,7 +295,7 @@
   const list = document.getElementById('advanced-list');
   list.innerHTML = advancedItems.map(item =>
     `<div class="pattern-item" onclick="openAdvancedItem('${item.id}')">${item.name} <span>›</span></div>`
-  ).join('') + `<div class="pattern-item" onclick="showMenu()" style="background:#eee;margin-top:16px;">← 返回主界面</div>`;
+  ).join('') + `<div class="pattern-item"onclick="backToMenu()" style="background:#eee;margin-top:16px;">← 返回主界面</div>`;
 }
 
    function openIntermediateItem(id) {
@@ -462,19 +462,6 @@ if (n1 === n2 && n2 === n3) {
   shape = '顺子';
 }
         
-
-let shape = '杂六';
-if (a === b && b === c) {
-  shape = '豹子';
-} else if (a === b || b === c || a === c) {
-  shape = '对子';
-} else if (
-  (sorted[2] - sorted[1] === 1 && sorted[1] - sorted[0] === 1) ||
-  (sorted[0] === 0 && sorted[1] === 1 && sorted[2] === 9) ||
-  (sorted[0] === 0 && sorted[1] === 8 && sorted[2] === 9)
-) {
-  shape = '顺子';
-}
 
 return {
   nbr: item.expect,
