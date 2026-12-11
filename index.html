@@ -804,9 +804,8 @@ const res = await fetch('https://canada28-proxy-public.onrender.com/api/canada28
     const isBig = num >= 5;
     const color = isBig ? '#e53935' : '#1e88e5';
     const text = isBig ? '大' : '小';
-    html += `<div style="width:32px;height:32px;border-radius:50%;background:${color};color:white;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;">${text}</div>`;
+    html += '<div style="width:32px;height:32px;border-radius:50%;background:' + color + ';color:white;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;">' + text + '</div>';
   });
-  // 补空白到10的倍数
   const remain = (10 - (arr.length % 10)) % 10;
   for (let i = 0; i < remain; i++) {
     html += '<div style="width:32px;height:32px;"></div>';
