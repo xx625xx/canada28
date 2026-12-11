@@ -444,15 +444,15 @@ const res = await fetch('https://canada28-proxy-public.onrender.com/api/canada28
         const nums = item.opencode ? item.opencode.split(',').map(Number) : [];
         const sum = nums.reduce((a, b) => a + b, 0);
 // 计算形态：豹子、对子、顺子、杂六
-const a = nums[0] || 0;
-const b = nums[1] || 0;
-const c = nums[2] || 0;
-const sorted = [a, b, c].sort((x, y) => x - y);
+const n1 = nums[0] || 0;
+const n2 = nums[1] || 0;
+const n3 = nums[2] || 0;
+const sorted = [n1, n2, n3].sort((x, y) => x - y);
 
 let shape = '杂六';
-if (a === b && b === c) {
+if (n1 === n2 && n2 === n3) {
   shape = '豹子';
-} else if (a === b || b === c || a === c) {
+} else if (n1 === n2 || n2 === n3 || n1 === n3) {
   shape = '对子';
 } else if (
   (sorted[2] - sorted[1] === 1 && sorted[1] - sorted[0] === 1) ||
@@ -462,11 +462,6 @@ if (a === b && b === c) {
   shape = '顺子';
 }
         
-   // 计算形态
-const a = nums[0] || 0;
-const b = nums[1] || 0;
-const c = nums[2] || 0;
-const sorted = [a, b, c].sort((x, y) => x - y);
 
 let shape = '杂六';
 if (a === b && b === c) {
@@ -489,9 +484,9 @@ return {
   combination: item.opencode || '',
   big: sum >= 14,
   odd: sum % 2 === 1,
-  n1: a,
-  n2: b,
-  n3: c,
+ n1: n1,
+n2: n2,
+n3: n3,
   shape: shape
 };
       }).reverse();
